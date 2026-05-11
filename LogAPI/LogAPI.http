@@ -1,0 +1,39 @@
+@LogAPI_HostAddress = https://localhost:7204
+
+### Create Log
+POST {{LogAPI_HostAddress}}/api/SocietyLogs
+Content-Type: application/json
+
+{
+  "endPoint": "/api/orders",
+  "request": "{\"orderId\":123}",
+  "response": "{\"status\":\"created\"}",
+  "ip": "127.0.0.1",
+  "updateBy": "system",
+  "httpBurp": "HTTP/1.1",
+  "method": "POST"
+}
+
+### Get All Logs
+GET {{LogAPI_HostAddress}}/api/SocietyLogs
+
+### Get Log By Id
+GET {{LogAPI_HostAddress}}/api/SocietyLogs/1
+
+### Update Log
+PUT {{LogAPI_HostAddress}}/api/SocietyLogs/1
+Content-Type: application/json
+
+{
+  "endPoint": "/api/orders/123",
+  "request": "{\"orderId\":123}",
+  "response": "{\"status\":\"updated\"}",
+  "ip": "127.0.0.1",
+  "isActive": true,
+  "updateBy": "admin",
+  "httpBurp": "HTTP/1.1",
+  "method": "PUT"
+}
+
+### Soft Delete Log
+DELETE {{LogAPI_HostAddress}}/api/SocietyLogs/1
